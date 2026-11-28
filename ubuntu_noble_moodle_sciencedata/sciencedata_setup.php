@@ -55,9 +55,8 @@ $hosts = trim($argv[1] ?? '');
 if ($hosts !== '') {
 	set_config('hosts', $hosts, 'filter_sciencedata');
 }
-if (get_config('filter_sciencedata', 'nbviewer') === false) {
-	set_config('nbviewer', 'https://kube.sciencedata.dk:8443', 'filter_sciencedata');
-}
+// The notebook preview no longer uses nbviewer (files_viewers' page on the share's host)
+unset_config('nbviewer', 'filter_sciencedata');
 if (get_config('filter_sciencedata', 'runurl') === false) {
 	set_config('runurl', '', 'filter_sciencedata');
 }

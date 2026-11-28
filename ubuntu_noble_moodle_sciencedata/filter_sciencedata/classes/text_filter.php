@@ -5,7 +5,7 @@ namespace filter_sciencedata;
  * Links to ScienceData public shares (https://<host>/s/<token>, also
  * /index.php/s/<token> and their /download forms) in course text become:
  *
- *  - a notebook (.ipynb): a rendered preview (ScienceData's nbviewer) with a
+ *  - a notebook (.ipynb): a rendered preview (the share host's notebook page) with a
  *    "Run this notebook" button - the share's own server copies it into the
  *    student's ScienceData files and opens it in their notebook server - and
  *    a download link;
@@ -46,19 +46,21 @@ class text_filter extends \core_filters\text_filter {
         $page = $base . '/s/' . $token;
 
         if (!$info['folder'] && (preg_match('/\.ipynb$/i', $name) || $info['type'] === 'application/x-ipynb+json')) {
-            // nbviewer renders only addresses ending in .ipynb: the share's download address with the file name
-            $nbviewer = rtrim((string)get_config('filter_sciencedata', 'nbviewer'), '/');
-            $source = substr($base, strlen('https://')) . '/s/' . $token . '/download/' . rawurlencode($name);
+            // The share host's notebook page (files_viewers): rendered in the browser
+            // from the share, nothing started; embed=1 for the framed preview
+            $view = $base . '/index.php/apps/files_viewers/notebook?token=' . rawurlencode($token);
             $run = rtrim((string)get_config('filter_sciencedata', 'runurl'), '/') ?: $base;
-            $out = '<div class="filter-sciencedata filter-sciencedata-notebook">';
-            if ($nbviewer !== '') {
-                $out .= '<iframe src="' . s($nbviewer . '/urls/' . $source) . '" title="'
-                    . s(get_string('notebookpreview', 'filter_sciencedata', $name)) . '" loading="lazy"'
-                    . ' sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"'
-                    . ' style="width:100%;height:32rem;border:1px solid #dee2e6;border-radius:.375rem"></iframe>';
-            }
+            $out = '<div class="filter-sciencedata filter-sciencedata-notebook">'
+                . '<iframe src="' . s($view . '&embed=1') . '" title="'
+                . s(get_string('notebookpreview', 'filter_sciencedata', $name)) . '" loading="lazy"'
+                . ' sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"'
+                . ' style="width:100%;height:32rem;border:1px solid #dee2e6;border-radius:.375rem"></iframe>';
+            // View (the rendered notebook, nothing started) first and prominent; Run
+            // (a notebook server of one's own) after it, lighter
             $out .= '<div style="margin:.5rem 0 1rem">'
-                . '<a class="btn btn-primary" target="_blank" rel="noopener" href="'
+                . '<a class="btn btn-primary" target="_blank" rel="noopener" href="' . s($view) . '">'
+                . get_string('viewnotebook', 'filter_sciencedata') . '</a> '
+                . '<a class="btn btn-outline-primary" target="_blank" rel="noopener" href="'
                 . s($run . '/index.php/apps/user_pods/run?token=' . rawurlencode($token)) . '">'
                 . get_string('runnotebook', 'filter_sciencedata') . '</a> '
                 . '<a class="btn btn-secondary" href="' . s($file) . '" download="' . s($name) . '">'

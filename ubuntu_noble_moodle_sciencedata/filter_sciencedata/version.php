@@ -3,7 +3,7 @@
 // video players, folder cards. Part of the ScienceData Moodle image.
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2026112100;
+$plugin->version   = 2026112601;
 $plugin->requires  = 2024100700; // Moodle 4.5
 $plugin->component = 'filter_sciencedata';
 $plugin->maturity  = MATURITY_STABLE;
