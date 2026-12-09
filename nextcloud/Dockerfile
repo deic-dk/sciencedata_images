@@ -10,6 +10,9 @@ LABEL vendor="sciencedata.dk"
 LABEL version="1.0"
 LABEL description="Nextcloud on Ubuntu noble for deployment on sciencedata.dk"
 
+# php-intl: Nextcloud 34.0.6+ checks incoming federated shares with Spoofchecker (intl).
+RUN apt update && apt install -y php-intl
+
 ENV NC_VERSION=34.0.2
 
 # The release tarball from our own public folder (a copy we control, like the

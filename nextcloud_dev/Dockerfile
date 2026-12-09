@@ -10,7 +10,8 @@ LABEL vendor="sciencedata.dk"
 LABEL version="1.0"
 LABEL description="Nextcloud on Ubuntu noble for deployment on sciencedata.dk"
 
-RUN apt update && apt install -y rsync file sqlite3 php-gmp php-bcmath
+# php-intl: Nextcloud 34.0.6+ checks incoming federated shares with Spoofchecker (intl).
+RUN apt update && apt install -y rsync file sqlite3 php-gmp php-bcmath php-intl
 
   # mailhotel.i2.dk (legacy Qmail/EL7) offers weak DH params that OpenSSL 3 rejects
   # at the default SECLEVEL=2, so PHP's SMTP STARTTLS fails silently. Drop to SECLEVEL=1.
