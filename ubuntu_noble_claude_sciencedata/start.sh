@@ -158,6 +158,8 @@ EOF
 
 chown -R claude:claude .tmux.conf
 
+echo 'export CLAUDE_CODE_DISABLE_MOUSE=1' > /etc/profile.d/claude_code.sh
+
 HASH=$(tr -dc 'a-f0-9' </dev/urandom | head -c 48)
 # macOptionClickForcesSelection: when the program in the terminal (e.g. claude's
 # interface) turns on mouse tracking, the browser's own selection stops working;
