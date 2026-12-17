@@ -50,7 +50,6 @@ RUN bash -c ". $HOME/.nvm/nvm.sh && npm install -g @anthropic-ai/claude-code"
 
 USER root
 EXPOSE 22
-EXPOSE 5000
 
 ADD start.sh /usr/local/sbin/start.sh
 RUN chmod +x /usr/local/sbin/start.sh
