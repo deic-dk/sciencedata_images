@@ -21,7 +21,7 @@ RUN apt update && apt install -y rsync file sqlite3 php-gmp php-bcmath php-intl
     printf '\n[ssl_sect]\nsystem_default = system_default_sect\n\n[system_default_sect]\nCipherString = DEFAULT@SECLEVEL=1\n' >> /etc/ssl/openssl.cnf \
   ; }
 
-#RUN curl -L -o /tmp/nextcloud.tar.gz https://silo2.sciencedata.dk/public/kubefiles_public/nextcloud-33.0.2.tar.gz
+#RUN curl -L -o /tmp/nextcloud.tar.gz https://lab.sciencedata.dk/public/kubefiles_public/nextcloud-33.0.2.tar.gz
 
 #RUN sed -i 's|root \* /var/www|root * /var/www/nextcloud|' /etc/caddy/Caddyfile
 

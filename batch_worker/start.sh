@@ -35,6 +35,7 @@ grep ' silo4.sciencedata.dk' /etc/hosts || echo "10.2.0.17 silo4.sciencedata.dk"
 grep ' silo5.sciencedata.dk' /etc/hosts || echo "10.2.0.18 silo5.sciencedata.dk" >> /etc/hosts
 grep ' silo6.sciencedata.dk' /etc/hosts || echo "10.2.0.19 silo6.sciencedata.dk" >> /etc/hosts
 grep ' silo7.sciencedata.dk' /etc/hosts || echo "10.2.0.20 silo7.sciencedata.dk" >> /etc/hosts
+grep ' lab.sciencedata.dk' /etc/hosts || echo "10.2.0.20 lab.sciencedata.dk" >> /etc/hosts
 grep ' silo8.sciencedata.dk' /etc/hosts || echo "10.2.0.21 silo8.sciencedata.dk" >> /etc/hosts
 grep ' silo9.sciencedata.dk' /etc/hosts || echo "10.2.0.22 silo9.sciencedata.dk" >> /etc/hosts
 

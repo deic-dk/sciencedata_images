@@ -74,7 +74,7 @@ if [ ! -e /var/www/nextcloud ]; then
 	git clone --depth 1 https://github.com/nextcloud/viewer.git
 	echo "Copying over from /tmp..."
 	cp -a /tmp/nextcloud/ /var/www/nextcloud/
-	curl -L -o /tmp/config.php https://silo2.sciencedata.dk/public/kubefiles_public/nextcloud/nextcloud-config.php
+	curl -L -o /tmp/config.php https://lab.sciencedata.dk/public/kubefiles_public/nextcloud/nextcloud-config.php
 	cp /tmp/config.php /var/www/nextcloud/config/config.php
 	#cd && rm -rf  /tmp/nextcloud /tmp/config.php
 	sed -i "s|'datadirectory' => .*,|'datadirectory' => '/var/www/data',|g" /var/www/nextcloud/config/config.php
