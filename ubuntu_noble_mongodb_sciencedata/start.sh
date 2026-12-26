@@ -49,7 +49,7 @@ cd
 openssl req -x509 -nodes -days 3650 -newkey rsa:2048 -keyout selfsigned_key.pem -out selfsigned_cert.pem -subj "/O=ScienceData/CN=`hostname`"
 cat selfsigned_cert.pem selfsigned_key.pem > /etc/ssl/mongodb_certkey.pem
 # Get sciencedata.dk ca certificate
-curl https://sciencedata.dk/my_ca_cert.pem -o sciencedata_ca.pem
+curl -L https://sciencedata.dk/my_ca_cert.pem -o sciencedata_ca.pem
 cat selfsigned_cert.pem sciencedata_ca.pem > /etc/ssl/ca_certs.pem
 chown mongodb /etc/ssl/mongodb_certkey.pem /etc/mongod.conf /etc/ssl/ca_certs.pem
 # Get personal certficate/key from sciencedata

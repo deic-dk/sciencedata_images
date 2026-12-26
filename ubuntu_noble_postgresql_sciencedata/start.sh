@@ -50,7 +50,7 @@ make-ssl-cert generate-default-snakeoil --force-overwrite
 
 cd
 # Get sciencedata.dk ca certificate
-curl https://sciencedata.dk/my_ca_cert.pem -o sciencedata_ca.pem
+curl -L https://sciencedata.dk/my_ca_cert.pem -o sciencedata_ca.pem
 cat /etc/ssl/certs/ssl-cert-snakeoil.pem sciencedata_ca.pem > /etc/ssl/ca_certs.pem
 chown postgres:postgres /etc/ssl/ca_certs.pem
 
